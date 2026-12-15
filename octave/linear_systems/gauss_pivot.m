@@ -25,7 +25,7 @@ for k = 1:n-1
             Aug([k, ipr], :) = Aug([ipr, k], :);
         end
     end
-    if abs(Aug(k, k)) < eps
+    if Aug(k, k) == 0
         error('gauss_pivot: zero pivot at step %d (matrix may be singular).', k);
     end
     for i = k+1:n
